@@ -28,7 +28,6 @@ CONFIG_FILES=(
     "/etc/postfix/"
     "/etc/dovecot/"
     "/etc/rspamd/"
-    "/etc/opendkim/"
     "/var/lib/rspamd/dkim/"
     "/etc/redis/"
     # DNS
