@@ -1,9 +1,8 @@
 # Dovecot 2.4, upstream packages (repo.dovecot.org)
 dovecot_config_version = 2.4.5
-# Oldest Dovecot that must read the files written here. 2.3.0 keeps a
-# downgrade to Debian 12's 2.3 possible (the live server moved to 2.4 on
-# 2026-11-27); raise it once going back to 2.3 is out of the question.
-dovecot_storage_version = 2.3.0
+# Oldest Dovecot that must read the files written here. Raised from 2.3.0
+# on 2026-12-06: no downgrade to 2.3 anymore (irreversible).
+dovecot_storage_version = 2.4.5
 # No POP3 nor ManageSieve: unused (IMAP only over 30 days, 2026-11). The
 # dovecot-managesieved package stays: dovecot-sieve depends on it.
 protocols = imap lmtp
