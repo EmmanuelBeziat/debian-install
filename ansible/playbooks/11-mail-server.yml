@@ -200,6 +200,19 @@
     - name: Configure Dovecot
       include_tasks: tasks/dovecot-config.yml
 
+    - name: Create Dovecot systemd drop-in directory
+      file:
+        path: /etc/systemd/system/dovecot.service.d
+        state: directory
+        mode: '0755'
+
+    - name: Start Dovecot after MariaDB (its passdb/userdb are SQL)
+      template:
+        src: ../templates/etc/systemd/system/dovecot-mariadb.conf.j2
+        dest: /etc/systemd/system/dovecot.service.d/10-mariadb.conf
+        mode: '0644'
+      notify: daemon-reload
+
     - name: Create Certbot renewal hooks directory (Certbot creates it only on first run)
       file:
         path: /etc/letsencrypt/renewal-hooks/post
@@ -215,6 +228,10 @@
         mode: '0755'
 
   handlers:
+    - name: daemon-reload
+      systemd:
+        daemon_reload: yes
+
     - name: restart postfix
       service:
         name: postfix

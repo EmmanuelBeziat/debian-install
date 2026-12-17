@@ -1,0 +1,5 @@
+[Unit]
+# passdb/userdb are SQL: without this, Dovecot starts before MariaDB at boot
+# and its MySQL backoff keeps IMAP auth failing for minutes (2026-12-17).
+After=mariadb.service
+Wants=mariadb.service
